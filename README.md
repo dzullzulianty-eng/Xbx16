@@ -20,7 +20,7 @@ NovaRoot is an Android application for checking device-specific firmware compati
 
 The initial catalog includes a reference-only identity record for Redmi 10 2022 (21121119SG, codename selene). It intentionally contains no firmware build entries, so NovaRoot will not recommend a download for this device yet. This prevents the app from guessing a firmware package from an incomplete match.
 
-NovaRoot v0.1.0 does not download firmware, unlock bootloaders, patch images, or flash partitions.
+NovaRoot v0.1.0 does not download firmware, unlock bootloaders, patch images, flash partitions, or calculate a downloaded file's SHA-256. A maintainer must verify the package checksum independently before publishing an entry as verified. The current catalog is only a small starting dataset, not yet a complete database for all Android devices.
 
 ## Online catalog
 
