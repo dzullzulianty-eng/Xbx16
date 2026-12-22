@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "0.1.0",
+  "updatedAt": "2026-12-22",
+  "devices": [
+    {
+      "brand": "Xiaomi",
+      "marketingName": "Redmi 10 2022",
+      "modelNumbers": ["21121119SG"],
+      "codename": "selene",
+      "identityStatus": "reference_only",
+      "identitySourceUrl": "https://github.com/KHwang9883/MobileModels/blob/master/brands/xiaomi_en.md",
+      "builds": [],
+      "note": "Pemetaan model/codename ini adalah referensi awal komunitas, bukan validasi firmware. Katalog belum memuat build firmware yang terverifikasi. Cocokkan kode model dan codename melalui informasi perangkat serta sumber produsen sebelum menambahkan paket."
+    }
+  ]
+}
