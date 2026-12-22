@@ -26,7 +26,7 @@ A build may be added only after independent verification. Example shape:
       "verified": false
     }
 
-This is a schema illustration, not a real firmware download. Do not publish it as a usable package. Set verified to true only after checking the exact model, region, full build identifier, package origin, target image partition, and SHA-256 checksum.
+This is a schema illustration, not a real firmware download. Do not publish it as a usable package. Set verified to true only after checking the exact model, region, full build identifier, package origin, target image partition, and SHA-256 checksum. The parent device record must also have identityStatus set to verified; otherwise the app will not show the firmware candidate. NovaRoot 0.1.0 checks that a checksum is present and correctly formatted, but does not hash downloaded firmware files itself.
 
 ## App-side rejection rules
 
