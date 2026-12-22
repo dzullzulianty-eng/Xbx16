@@ -159,6 +159,9 @@ class MainActivity : Activity() {
         executor.execute {
             try {
                 val catalog = downloadCatalog()
+                if (catalog.optInt("schemaVersion", -1) != 1) {
+                    throw IllegalStateException("Versi format katalog tidak didukung.")
+                }
                 val devices = catalog.optJSONArray("devices") ?: JSONArray()
                 val device = findDevice(devices, brand, model, codename)
                 runOnUiThread {
@@ -220,11 +223,16 @@ class MainActivity : Activity() {
     }
 
     private fun showDeviceResult(device: JSONObject, region: String, build: String) {
+        val identityVerified = device.optString("identityStatus").equals("verified", ignoreCase = true)
         val builds = device.optJSONArray("builds") ?: JSONArray()
-        val match = findVerifiedBuild(builds, region, build)
+        val match = if (identityVerified) findVerifiedBuild(builds, region, build) else null
 
         if (match == null) {
-            statusText.text = "Perangkat dikenali, tetapi belum ada firmware terverifikasi untuk build ini."
+            statusText.text = if (identityVerified) {
+                "Perangkat dikenali, tetapi belum ada firmware terverifikasi untuk build ini."
+            } else {
+                "Catatan perangkat ditemukan, tetapi identitasnya masih berstatus referensi."
+            }
             addResultText(
                 "Perangkat: ${device.optString("marketingName", "Nama belum tersedia")}\n" +
                     "Codename: ${device.optString("codename")}\n" +
@@ -263,7 +271,7 @@ class MainActivity : Activity() {
             }, marginParams(top = 8))
         }
         addResultText(
-            "Cocokkan kembali nomor build yang terpasang dan verifikasi checksum SHA-256. Patch image di perangkat yang akan di-root; jangan memakai patched image dari orang lain.",
+            "Cocokkan kembali nomor build dan bandingkan SHA-256 file secara terpisah. NovaRoot 0.1.0 belum menghitung hash file otomatis. Patch image di perangkat yang akan di-root; jangan memakai patched image dari orang lain.",
             Color.rgb(91, 105, 128)
         )
     }
